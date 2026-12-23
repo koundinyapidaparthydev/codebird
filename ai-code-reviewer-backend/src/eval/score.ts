@@ -1,4 +1,4 @@
-import path from 'path';
+
 import { Finding } from '../types/finding';
 import { FixtureScore, LoadedFixture, MustFixLabel } from './types';
 
@@ -20,14 +20,13 @@ export function isMustFixFinding(finding: Finding): boolean {
 }
 
 function fileMatches(found: string, labeled: string): boolean {
-  const a = found.split(path.sep).join('/');
-  const b = labeled.split(path.sep).join('/');
-  return a === b || a.endsWith(b) || b.endsWith(a) || path.basename(a) === path.basename(b);
+  const normalize = (file: string) => file.split('\\').join('/').replace(/^\.\//, '');
+  return normalize(found) === normalize(labeled);
 }
 
 export function findingMatchesLabel(finding: Finding, label: MustFixLabel): boolean {
   if (!fileMatches(finding.file, label.file)) return false;
-  if (finding.rule && finding.rule === label.rule) return true;
+  if (finding.rule) return finding.rule === label.rule;
 
   const text = `${finding.message} ${finding.evidence} ${finding.suggestion} ${finding.rule || ''}`.toLowerCase();
   const keywords = RULE_KEYWORDS[label.rule] || [label.rule.replace(/_/g, ' ')];

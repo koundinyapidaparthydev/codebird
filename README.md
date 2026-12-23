@@ -1,12 +1,14 @@
 # Codebird
 
+[Try the live review lab](https://kp-codebird-demo.web.app) · [Audit and deployment notes](PUBLIC_DEMO.md)
+
+Codebird reviews code with sandboxed tools and evaluates the findings against labeled examples. Compare six original and patched files, inspect tool calls and change the severity threshold to see the effect on precision and recall.
+
+The public demo replays deterministic reviews generated during the build. The full stack below supports workspace uploads, queued reviews, stored findings and optional model calls.
+
 https://github.com/user-attachments/assets/49ea4db4-6baf-4dbe-a51d-fe36524ce7a8
 
-A bird reviews your code. Codebird reads your files, then tells you what to fix.
-
-Tool-using code reviewer MVP: upload a workspace, queue a job, inspect with sandboxed tools, persist findings, and score labeled evals. Optional local stdio MCP extract. Not a marketplace, not hosted MCP.
-
-## Run the demo
+## Run the full stack locally
 
 ```bash
 # 1) Infra

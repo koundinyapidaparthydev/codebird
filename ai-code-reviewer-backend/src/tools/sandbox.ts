@@ -50,6 +50,16 @@ export function resolveSafePath(workspaceRoot: string, requestedPath = '.'): str
     throw new SandboxError('Path traversal rejected');
   }
 
+  let current = root;
+  for (const part of relative.split(path.sep).filter(Boolean)) {
+    current = path.join(current, part);
+    try {
+      if (fs.lstatSync(current).isSymbolicLink()) throw new SandboxError('Symbolic link rejected');
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') break;
+      throw error;
+    }
+  }
   return target;
 }
 

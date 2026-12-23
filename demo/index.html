@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Codebird · Review lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true">
+          <path
+            fill="#a6efff"
+            d="M2 6l20 10 6-7 10 4-6 4Q29 34 7 32l9-7L3 14l14 5z"
+          /></svg
+        >Codebird<a href="https://github.com/koundinyapidaparthydev/codebird"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <small>REVIEW LAB　 /　 JAVASCRIPT</small>
+      <h1>From finding to fix</h1>
+      <p>
+        Inspect a flagged line, compare the patch and see what the reviewer
+        caught.
+      </p>
+      <div class="bar">
+        <label
+          >Example
+          <select id="sample"></select></label
+        ><button id="toggle">Show patched review →</button>
+      </div>
+      <section>
+        <article>
+          <div class="file">
+            <strong id="file"></strong><span id="version"></span>
+          </div>
+          <pre id="code"></pre>
+        </article>
+        <aside aria-live="polite">
+          <small id="count"></small>
+          <div id="issues"></div>
+        </aside>
+      </section>
+      <details>
+        <summary>Sandbox tool trace</summary>
+        <div id="trace"></div>
+        <p>
+          These read-only calls ran at build time. The demo replays the results
+          locally. No uploads or live model calls.
+        </p>
+      </details>
+      <div class="bar">
+        <h2>Evaluation</h2>
+        <label
+          >Count as must-fix
+          <select id="threshold">
+            <option value="standard">High + critical</option>
+            <option value="critical">Critical only</option>
+            <option value="all">All findings</option>
+          </select></label
+        >
+      </div>
+      <p id="explain"></p>
+      <div id="metrics"></div>
+      <p id="breakdown"></p>
+      <details>
+        <summary>Full benchmark · 20 labeled examples</summary>
+        <p id="full"></p>
+        <p>
+          Each high or critical finding can match one label by file and rule.
+          Findings without a rule use keywords. Line numbers are shown for
+          review but do not affect scoring. These curated examples measure
+          regression behavior, not accuracy on unseen projects.
+        </p>
+        <div id="table"></div>
+      </details>
+      <footer>
+        Codebird　/　Deterministic sandbox　·　<a
+          href="https://github.com/koundinyapidaparthydev/codebird/blob/main/PUBLIC_DEMO.md"
+          >How it works ↗</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

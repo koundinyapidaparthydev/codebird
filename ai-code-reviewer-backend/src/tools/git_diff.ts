@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { resolveSafePath, resolveWorkspaceRoot, SandboxError } from './sandbox';
@@ -31,10 +33,16 @@ export const gitDiffTool: Tool<GitDiffInput> = {
       if (input.path && input.path !== '.') {
         resolveSafePath(ctx.workspaceRoot, input.path);
       }
-      const extra = input.path && input.path !== '.' ? ['--', input.path] : [];
+      // Never inherit a parent checkout when reviewing an extracted workspace.
+      const metadata = path.join(cwd, '.git');
+      if (!fs.existsSync(metadata) || !fs.lstatSync(metadata).isDirectory()) {
+        return { ok: true, data: { diff: '', empty: true, note: 'No standalone repository' } };
+      }
+      const extra = ['--', input.path || '.'];
 
-      const { stdout, stderr } = await execFileAsync('git', ['diff', '--no-color', ...extra], {
+      const { stdout, stderr } = await execFileAsync('git', ['--literal-pathspecs', '-c', 'core.fsmonitor=false', 'diff', '--no-ext-diff', '--no-textconv', '--no-color', ...extra], {
         cwd,
+        env: { PATH: process.env.PATH, GIT_DIR: metadata, GIT_WORK_TREE: cwd },
         timeout: 8000,
         maxBuffer: 512 * 1024,
       });

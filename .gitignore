@@ -9,3 +9,5 @@ uploads/
 ai-code-reviewer-backend/eval/last-report.json
 mcp-server/dist/
 docker-compose.override.yml
+
+.firebase/
