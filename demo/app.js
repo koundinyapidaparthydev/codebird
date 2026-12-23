@@ -17,20 +17,34 @@ function render() {
   const sample = cases[el("sample").selectedIndex];
   const view = sample.versions[Number(patched)];
   el("toggle").textContent = patched
-    ? "← Show original review"
-    : "Show patched review →";
+    ? "Back to original"
+    : "View patch";
   el("file").textContent = sample.file;
-  el("version").textContent = patched ? "Patched" : "Original";
+  el("version").textContent = patched ? "Unified diff" : "Original";
   el("code").replaceChildren();
-  view.source
-    .trimEnd()
-    .split("\n")
-    .forEach((line, i) => {
-      const hit = view.findings.some((f) => f.line === i + 1);
-      const row = add(el("code"), "span", "", hit ? "hit" : "");
-      add(row, "i", String(i + 1).padStart(2));
-      row.append(line);
-    });
+  const lines = sample.versions.map(v=>v.source.trimEnd().split("\n"))
+  function lineRow(line,n,kind=""){
+    const row=add(el("code"),"span","",kind)
+    add(row,"i",String(n).padStart(2)+" "+(kind==="added"?"+":kind==="removed"?"−":" "))
+    row.append(line)
+  }
+  if(patched){
+    const [a,b]=lines
+    // Longest common subsequence for the small bundled examples.
+    const lengths=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0))
+    for(let i=a.length-1;i>=0;i--) for(let j=b.length-1;j>=0;j--)
+      lengths[i][j]=a[i]===b[j]?1+lengths[i+1][j+1]:Math.max(lengths[i+1][j],lengths[i][j+1])
+    let i=0,j=0
+    while(i<a.length||j<b.length){
+      if(a[i]===b[j]){lineRow(a[i++],++j)}
+      else if(j===b.length||(i<a.length&&lengths[i+1][j]>=lengths[i][j+1]))lineRow(a[i],++i,"removed")
+      else lineRow(b[j],++j,"added")
+    }
+  }else lines[0].forEach((line,i)=>{
+    const hits=view.findings.filter(f=>f.line===i+1)
+    lineRow(line,i+1,hits.length?"hit":"")
+    for(const f of hits)add(el("code"),"em",f.message,"inline-note")
+  })
   el("count").textContent =
     view.findings.length + " FINDING" + (view.findings.length === 1 ? "" : "S");
   const list = el("issues");
