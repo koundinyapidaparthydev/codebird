@@ -87,7 +87,7 @@ async function build() {
   if (cases.length !== Object.keys(samples).length)
     throw Error("Missing examples");
   await fs.mkdir(out, { recursive: true });
-  for (const file of ["index.html", "app.js", "style.css"])
+  for (const file of ["index.html", "app.js", "style.css", "lab.js", "lab.css", "traces.js"])
     await fs.copyFile(path.join(__dirname, file), path.join(out, file));
   const scorer = await fs.readFile(
     "ai-code-reviewer-backend/src/eval/score.ts",

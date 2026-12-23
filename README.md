@@ -1,5 +1,10 @@
 # Codebird
 
+Compare a failed run and a corrected run in [Robotics](https://kp-codebird-demo.web.app/#robotics), [Chip design](https://kp-codebird-demo.web.app/#chips) or [Model training](https://kp-codebird-demo.web.app/#training). Scrub the timeline to inspect the first divergence. These are curated teaching examples, separate from the automated JavaScript reviewer.
+
+Run `python3 simulations/run.py` with Icarus Verilog installed to regenerate the bundled traces. The rover is a differential-drive simulation, the processor is a four-instruction Verilog model with a schematic die view, and training fits y = 3x on four samples. Playback runs locally without model calls.
+
+
 [Try the live review lab](https://kp-codebird-demo.web.app) · [Audit and deployment notes](PUBLIC_DEMO.md)
 
 Codebird reviews code with sandboxed tools and evaluates the findings against labeled examples. Compare six original and patched files, inspect tool calls and change the severity threshold to see the effect on precision and recall.

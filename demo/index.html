@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Codebird · Review lab</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lab.css" />
   </head>
   <body>
     <header>
@@ -20,7 +21,52 @@
       </nav>
     </header>
     <main>
-      <h1>Code review</h1>
+      <div id="lab">
+        <div class="intro">
+          <h1>See the bug in motion.</h1>
+          <p>
+            Step through a recorded run, inspect the faulty line and replay the
+            fix.
+          </p>
+        </div>
+        <div id="domains">
+          <button>Robotics</button><button>Chip design</button
+          ><button>Model training</button><a href="#javascript">JavaScript ↓</a>
+        </div>
+        <div class="bench">
+          <div class="screen">
+            <div class="screenbar">
+              <strong id="title"></strong><span id="phase"></span>
+            </div>
+            <svg id="scene" viewBox="0 0 600 360" role="img"></svg>
+            <div class="transport">
+              <button id="play">Replay</button
+              ><input
+                id="scrub"
+                type="range"
+                min="0"
+                aria-label="Simulation step"
+              /><output id="tick"></output>
+            </div>
+          </div>
+          <div class="review">
+            <small id="language"></small>
+            <h2 id="bug"></h2>
+            <p id="why"></p>
+            <pre id="change"></pre>
+            <div id="reading"></div>
+            <button id="fix">Replay fix</button>
+          </div>
+        </div>
+        <p class="caption">
+          Recorded simulations · Python and Icarus Verilog　<a
+            href="https://github.com/koundinyapidaparthydev/codebird/tree/main/simulations"
+            >Inspect source ↗</a
+          >
+        </p>
+      </div>
+      <script type="module" src="lab.js"></script>
+      <h2 id="javascript">JavaScript review</h2>
       <div class="bar">
         <label
           >Example
